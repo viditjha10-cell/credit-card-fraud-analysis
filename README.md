@@ -37,10 +37,47 @@ The data is not included in this repo. Download it from the Kaggle link above an
 
 ## Project structure
 
-```text
-credit-card-fraud-analysis/
-├── creditcard_fraud.py      # Python/PySpark analysis script
-├── v_credicard_fraud.py     # SQL view definition script
-├── fraud_dashboard.pbix     # Power BI dashboard file
-├── dashboard.png            # Dashboard screenshot
-└── README.md
+- `creditcard_fraud.py` — Python/PySpark analysis script
+- `v_credicard_fraud.py` — SQL view definition script
+- `fraud_dashboard.pbix` — Power BI dashboard file
+- `dashboard.png` — Dashboard screenshot
+- `README.md` — Project overview and findings
+
+## How it works
+
+1. **Load the data** into a Databricks table called `creditcard`.
+2. **Explore** the class balance and the amount distribution.
+3. **Create a rule:** flag any transaction with `Amount > 1000`.
+4. **Measure the rule** by comparing flags with the true `Class` labels to count fraud caught, fraud missed, and false alarms.
+5. **Create a SQL view** (`v_creditcard_fraud`) with the flag, amount band, and outcome columns.
+6. **Build a dashboard** in Power BI from the view.
+
+## Business questions answered
+
+1. How much fraud did the rule catch, and how much did it miss?
+2. How many false alarms does it create for each real fraud caught?
+3. Is fraud more common among large or small transactions?
+4. Which amount threshold gives the best balance between catching fraud and avoiding false alarms?
+
+## Dashboard
+
+![Dashboard screenshot](./dashboard.png)
+
+The dashboard shows the total transactions, fraud count, fraud rate, fraud by amount band, and the outcome of the rule (fraud caught, fraud missed, false alarm, correct normal).
+
+## Limitations
+
+- The dataset is from 2013 and only covers two days, so it may not reflect current fraud patterns.
+- The `V1` to `V28` features are anonymized, so the analysis cannot explain why individual transactions are fraudulent.
+- The rule is simple and was tested on one threshold family. A real system would use more features and a model.
+
+## Next steps
+
+- Test other thresholds and compare them on precision and recall.
+- Add time-based features, such as transactions per hour.
+- Train a machine learning model (for example, LightGBM) and compare it with the simple rule.
+
+## Author
+
+**Vidit Jha**  
+[LinkedIn](https://linkedin.com/in/vidit-jha-704aa2219) · [GitHub](https://github.com/viditjha10-cell)
