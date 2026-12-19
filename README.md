@@ -68,7 +68,6 @@ The dashboard shows the total transactions, fraud count, fraud rate, fraud by am
 ## Limitations
 
 - The dataset is from 2013 and only covers two days, so it may not reflect current fraud patterns.
-- The `V1` to `V28` features are anonymized, so the analysis cannot explain why individual transactions are fraudulent.
 - The rule is simple and was tested on one threshold family. A real system would use more features and a model.
 
 ## Next steps
